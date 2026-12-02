@@ -35,7 +35,6 @@ export type Publication = {
 
 export const now: string[] = [
   "Shipping T-Lite to clients at Powerledger",
-  "Starting an MRes at CQUniversity Australia in March 2027",
   "Working on a chest X-ray adversarial robustness paper",
 ];
 
@@ -77,11 +76,6 @@ export const roles: Role[] = [
 ];
 
 export const education = [
-  {
-    school: "CQUniversity Australia",
-    degree: "Master of Research (MRes)",
-    note: "Starting March 2027. Research on the robustness of deep learning models for solar forecasting.",
-  },
   {
     school: "American International University-Bangladesh (AIUB)",
     degree: "BSc in Computer Science and Engineering",
@@ -150,7 +144,6 @@ export const projects: Project[] = [
     details: [
       "Uses data from the SURFRAD network of measurement stations.",
       "Evaluation covers regime-conditional performance as well as adversarial perturbations.",
-      "Ongoing work for my MRes at CQUniversity.",
     ],
     stack: ["Python", "SURFRAD data"],
     tags: ["Time-series forecasting", "CNN-LSTM", "Temporal Fusion Transformer", "Adversarial robustness", "Python"],

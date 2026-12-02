@@ -35,7 +35,7 @@ export default function About() {
             platforms. I have more than six years in the IT sector.
           </p>
           <p>
-            In March 2027 I start an MRes at CQUniversity Australia. My research looks at how reliable deep learning
+            My research looks at how reliable deep learning
             forecasts for solar power are when conditions change.
           </p>
         </div>
