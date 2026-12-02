@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafat Azad — Portfolio coming soon</title>
+  <meta name="description" content="Rafat Azad: product, data and machine learning. Portfolio coming soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rafatazad.com/">
+  <meta property="og:title" content="Rafat Azad — Portfolio coming soon">
+  <meta property="og:description" content="Product, data and machine learning.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e0e10'/><text x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='15' fill='%23ffc22e'>RA</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0e0e10; --fg: #f4f1ea; --muted: #8b8a86; --tape: #ffc22e; }
+    * { margin: 0; box-sizing: border-box; }
+    html, body, #root { height: 100%; }
+    body { background: var(--bg); color: var(--fg); font-family: "Bricolage Grotesque", system-ui, sans-serif; overflow: hidden; }
+
+    /* dot grid lit by a spotlight that follows the pointer */
+    .grid {
+      position: fixed; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, #ffffff22 1px, transparent 1.5px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #000 0%, transparent 100%);
+              mask-image: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #000 0%, transparent 100%);
+    }
+
+    /* two strips of caution tape crossing the screen */
+    .tape {
+      position: fixed; left: -10vw; width: 120vw; height: 56px; overflow: hidden;
+      background: repeating-linear-gradient(-45deg, var(--tape) 0 28px, #111 28px 56px);
+      box-shadow: 0 10px 30px #0008; display: flex; align-items: center;
+    }
+    .tape--top { top: 9vh; transform: rotate(-4deg); }
+    .tape--bottom { bottom: 9vh; transform: rotate(3deg); }
+    .tape__text {
+      display: flex; gap: 3rem; white-space: nowrap; padding-left: 3rem;
+      font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 15px;
+      color: #111; animation: crawl 22s linear infinite;
+    }
+    .tape__text span { background: var(--tape); padding: 4px 12px; }
+    .tape--bottom .tape__text { animation-direction: reverse; }
+    @keyframes crawl { to { transform: translateX(-50%); } }
+
+    main { position: relative; height: 100%; display: grid; place-content: center; text-align: center; padding: 0 5vw; }
+    h1 { font-size: clamp(3rem, 12vw, 10rem); font-weight: 800; line-height: .9; letter-spacing: -.04em; user-select: none; }
+    .word { display: inline-block; white-space: nowrap; }
+    .l {
+      display: inline-block; cursor: pointer;
+      transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), color .2s;
+    }
+    .l:hover { transform: translateY(-.12em) rotate(-4deg); color: var(--tape); }
+    .l.fallen { animation: fall 1.4s cubic-bezier(.5, 0, .75, 0) forwards; }
+    .l.back { animation: drop-in .6s cubic-bezier(.3, 1.5, .5, 1); }
+    @keyframes fall { to { transform: translateY(110vh) rotate(var(--spin)); opacity: .9; } }
+    @keyframes drop-in { from { transform: translateY(-60vh); } }
+    .hint { margin-top: 2rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.25rem); }
+    .who { margin-bottom: 1.5rem; color: var(--fg); font-size: clamp(.95rem, 1.6vw, 1.1rem); letter-spacing: .02em; }
+    .who b { color: var(--tape); font-weight: 700; }
+    .links { margin-top: 1.25rem; display: flex; gap: 1.5rem; justify-content: center; }
+    .links a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--tape); text-underline-offset: 4px; padding: 8px 0; }
+    .links a:hover, .links a:focus-visible { color: var(--tape); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tape__text, .l.fallen, .l.back { animation: none; }
+      .l { transition: none; }
+    }
+  </style>
+  <script type="importmap">
+    { "imports": {
+      "react": "https://esm.sh/react@19",
+      "react-dom/client": "https://esm.sh/react-dom@19/client",
+      "htm": "https://esm.sh/htm@3"
+    } }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript><main><p class="who"><b>Rafat Azad</b> · Product, data & machine learning</p><h1>Under construction</h1><nav class="links"><a href="mailto:rafat0819@gmail.com">Email</a> <a href="https://www.linkedin.com/in/rafat-azad/">LinkedIn</a></nav></main></noscript>
+  <script type="module">
+    import { createElement, useState, useEffect } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import htm from 'htm';
+    const html = htm.bind(createElement);
+
+    const TITLE = 'Under construction';
+    const tape = Array(12).fill('Under construction · Work in progress');
+
+    // A letter you can knock down; it drops back into place after a moment.
+    function Letter({ ch }) {
+      const [state, setState] = useState('idle'); // idle | fallen | back
+      const [spin] = useState(() => `${Math.random() * 720 - 360}deg`);
+      useEffect(() => {
+        if (state !== 'fallen') return;
+        const t = setTimeout(() => setState('back'), 1800);
+        return () => clearTimeout(t);
+      }, [state]);
+      return html`<span
+        class=${'l ' + (state === 'idle' ? '' : state)}
+        style=${{ '--spin': spin }}
+        onClick=${() => state === 'idle' && setState('fallen')}
+        onAnimationEnd=${() => state === 'back' && setState('idle')}
+      >${ch}</span>`;
+    }
+
+    function App() {
+      useEffect(() => {
+        const move = e => {
+          document.documentElement.style.setProperty('--x', e.clientX + 'px');
+          document.documentElement.style.setProperty('--y', e.clientY + 'px');
+        };
+        addEventListener('pointermove', move);
+        return () => removeEventListener('pointermove', move);
+      }, []);
+
+      return html`
+        <div class="grid"></div>
+        ${['top', 'bottom'].map(side => html`
+          <div class=${'tape tape--' + side} aria-hidden="true" key=${side}>
+            <div class="tape__text">${[...tape, ...tape].map((t, i) => html`<span key=${i}>${t}</span>`)}</div>
+          </div>`)}
+        <main>
+          <p class="who"><b>Rafat Azad</b> · Product, data & machine learning</p>
+          <h1 aria-label=${TITLE}>
+            ${TITLE.split(' ').map((w, wi) => html`
+              <span class="word" aria-hidden="true" key=${wi}>
+                ${[...w].map((c, i) => html`<${Letter} ch=${c} key=${i} />`)}
+              </span>${wi === 0 ? ' ' : ''}`)}
+          </h1>
+          <p class="hint">My portfolio is being built here. Knock a letter while you wait.</p>
+          <nav class="links" aria-label="Contact">
+            <a href="mailto:rafat0819@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/rafat-azad/" rel="noopener">LinkedIn</a>
+          </nav>
+        </main>`;
+    }
+
+    createRoot(document.getElementById('root')).render(html`<${App} />`);
+  </script>
+</body>
+</html>
